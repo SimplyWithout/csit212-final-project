@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How This Was Built</title>
+    <style>
+        /* CSS Styling: Matching the dark mode aesthetic of the calculator */
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --primary: #bb86fc;
+            --border: #333333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; /* Aligns to top instead of center */
+            min-height: 100vh;
+            margin: 0;
+            padding: 3rem 1rem;
+            box-sizing: border-box;
+        }
+
+        .content-card {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid var(--border);
+        }
+
+        nav {
+            margin-bottom: 1.5rem;
+        }
+
+        nav a {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: opacity 0.2s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+
+        h1 {
+            text-align: left;
+            font-size: 1.8rem;
+            margin-top: 0;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        /* Timeline Styling */
+        .timeline {
+            position: relative;
+            padding-left: 1.5rem;
+            border-left: 2px solid var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* The dot on the timeline */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            border: 3px solid var(--card-bg);
+        }
+
+        .prompt-box {
+            background-color: #2c2c2c;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #e0e0e0;
+            line-height: 1.4;
+        }
+
+        .explanation {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="content-card">
+    <nav>
+        <a href="index.html">← Back to Calculator</a>
+    </nav>
+
+    <h1>How This Was Built</h1>
+
+    <div class="timeline">
+        
+        <div class="timeline-item">
+            <div class="prompt-box">
+                "Act as my lead web developer. I need to build a single-page web application called 'The Grade Curve Target Calculator.' It needs a clean, modern, dark-mode design. The app should have three input fields: 'Current Grade (%)', 'Target Grade (%)', and 'Final Exam Weight (%)'. Below the inputs, it should dynamically calculate and display the score required on the final exam to achieve the target grade..."
+            </div>
+            <p class="explanation">
+                This initial prompt served as the foundation for the project. It successfully generated the core HTML, CSS, and JavaScript logic required to handle the mathematical calculations and build the reactive, dark-mode user interface.
+            </p>
+        </div>
+
+        <div class="timeline-item">
+            <div class="prompt-box">
+                "The calculator looks great. Now, I need to fulfill a project requirement. Please create a second HTML page called 'about.html' (and add a navigation link to it on the main calculator page). This new page needs to be titled 'How This Was Built.' On this page, create a clean timeline or list that displays the major prompts I have given you so far..."
+            </div>
+            <p class="explanation">
+                This prompt expanded the single-page application into a multi-page website. It generated this documentation page, styled it to match the existing dark-mode aesthetic, and formatted the interaction history into a clean timeline.
+            </p>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

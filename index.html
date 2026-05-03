@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Grade Curve Target Calculator</title>
+    <style>
+        /* CSS Styling: Dark mode and modern layout */
+        :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --primary: #bb86fc;
+            --danger: #cf6679;
+            --success: #03dac6;
+            --border: #333333;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .calculator-card {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 400px;
+            border: 1px solid var(--border);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .input-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 0.75rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background-color: #2c2c2c;
+            color: var(--text-main);
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Hide the up/down arrows on number inputs for a cleaner look */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+
+        .result-section {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+        }
+
+        .result-label {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: bold;
+            margin: 0.5rem 0;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .result-message {
+            font-size: 0.9rem;
+            min-height: 1.5em;
+        }
+
+        .impossible { color: var(--danger); }
+        .guaranteed { color: var(--success); }
+    </style>
+</head>
+<body>
+
+<div class="calculator-card">
+    <h1>Grade Curve Target Calculator</h1>
+<div style="text-align: center; margin-bottom: 1.5rem;">
+        <a href="about.html" style="color: var(--primary); text-decoration: none; font-size: 0.9rem; transition: opacity 0.2s;" onmouseover="this.style.opacity='0.8'; this.style.textDecoration='underline';" onmouseout="this.style.opacity='1'; this.style.textDecoration='none';">View How This Was Built →</a>
+    </div>
+    
+    <div class="input-group">
+        <label for="currentGrade">Current Grade (%)</label>
+        <input type="number" id="currentGrade" step="0.1" placeholder="e.g., 85.7">
+    </div>
+
+    <div class="input-group">
+        <label for="targetGrade">Target Grade (%)</label>
+        <input type="number" id="targetGrade" step="0.1" placeholder="e.g., 84.0">
+    </div>
+
+    <div class="input-group">
+        <label for="examWeight">Final Exam Weight (%)</label>
+        <input type="number" id="examWeight" step="0.1" placeholder="e.g., 20">
+    </div>
+
+    <div class="result-section">
+        <div class="result-label">Required Final Exam Score:</div>
+        <div class="result-score" id="requiredScore">--%</div>
+        <div class="result-message" id="resultMessage">Enter your grades to calculate.</div>
+    </div>
+</div>
+
+<script>
+    // JavaScript Logic: Handles the real-time math calculations
+    const currentInput = document.getElementById('currentGrade');
+    const targetInput = document.getElementById('targetGrade');
+    const weightInput = document.getElementById('examWeight');
+    const scoreDisplay = document.getElementById('requiredScore');
+    const messageDisplay = document.getElementById('resultMessage');
+
+    function calculateRequired() {
+        const current = parseFloat(currentInput.value);
+        const target = parseFloat(targetInput.value);
+        const weight = parseFloat(weightInput.value);
+
+        // Check if inputs are valid numbers and weight isn't zero
+        if (isNaN(current) || isNaN(target) || isNaN(weight) || weight <= 0) {
+            scoreDisplay.textContent = '--%';
+            messageDisplay.textContent = 'Please fill out all fields with valid numbers.';
+            messageDisplay.className = 'result-message';
+            scoreDisplay.style.color = 'var(--primary)';
+            return;
+        }
+
+        // The Formula
+        const required = (target - (current * (1 - weight / 100))) / (weight / 100);
+        
+        // Format to 2 decimal places
+        const formattedRequired = required.toFixed(2);
+        scoreDisplay.textContent = formattedRequired + '%';
+
+        // Update messaging and colors based on the mathematical reality
+        if (required > 100) {
+            messageDisplay.textContent = 'Warning: This target may be mathematically impossible.';
+            messageDisplay.className = 'result-message impossible';
+            scoreDisplay.style.color = 'var(--danger)';
+        } else if (required <= 0) {
+            messageDisplay.textContent = 'You are guaranteed to hit this target!';
+            messageDisplay.className = 'result-message guaranteed';
+            scoreDisplay.style.color = 'var(--success)';
+        } else {
+            messageDisplay.textContent = 'You can do this! Good luck studying.';
+            messageDisplay.className = 'result-message';
+            scoreDisplay.style.color = 'var(--primary)';
+        }
+    }
+
+    // Add event listeners so the calculation updates as the user types
+    currentInput.addEventListener('input', calculateRequired);
+    targetInput.addEventListener('input', calculateRequired);
+    weightInput.addEventListener('input', calculateRequired);
+</script>
+
+</body>
+</html>
